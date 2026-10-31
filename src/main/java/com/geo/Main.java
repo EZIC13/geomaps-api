@@ -1,11 +1,10 @@
-package com.expense;
+package com.geo;
 
-import com.expense.auth.AuthController;
-import com.expense.auth.AuthRepository;
-import com.expense.auth.AuthService;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import io.javalin.Javalin;
+import io.javalin.json.JavalinJackson;
 import org.jdbi.v3.core.Jdbi;
 
 public class Main {
@@ -19,20 +18,20 @@ public class Main {
         HikariDataSource hikariDataSource = new HikariDataSource(hikariConfig);
         Jdbi jdbi = Jdbi.create(hikariDataSource);
 
-        AuthRepository authRepository = new AuthRepository(jdbi);
-        AuthService authService = new AuthService(authRepository, "expense_session", !env("APP_ENV").equalsIgnoreCase("DEV"));
-        AuthController authController = new AuthController(authRepository, authService);
+        GeoRepository geoRepository = new GeoRepository(jdbi);
+        GeoController geoController = new GeoController(geoRepository);
 
         Javalin.create(config -> {
+            // Write Instants as "2026-10-31T12:00:00Z" instead of a number
+            config.jsonMapper(new JavalinJackson().updateMapper(mapper ->
+                mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
+            ));
+
             config.bundledPlugins.enableCors(cors -> cors.addRule(rule -> {
-                rule.allowHost(env("CORS_ORIGIN"));
-                rule.allowCredentials = true;
+                rule.anyHost();
             }));
 
-            config.routes.post("/auth/register", authController::registerUser);
-            config.routes.post("/auth/login", authController::loginUser);
-            config.routes.get("/auth/current-user", authController::currentUser);
-            config.routes.post("/auth/logout", authController::logoutUser);
+            config.routes.get("/countries", geoController::fetchAllCountries);
         }).start(8080);
     }
 
