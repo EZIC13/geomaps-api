@@ -32,6 +32,7 @@ public class Main {
             }));
 
             config.routes.get("/countries", geoController::fetchAllCountries);
+            config.routes.get("/countries/at", geoController::fetchCountryFromCoordinates);
         }).start(8080);
     }
 
