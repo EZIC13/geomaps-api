@@ -14,6 +14,9 @@ public class Main {
         hikariConfig.setUsername(env("DB_USERNAME"));
         hikariConfig.setPassword(env("DB_PASSWORD"));
         hikariConfig.setMaximumPoolSize(3);
+        hikariConfig.setMinimumIdle(0);           // keep no connections open when idle
+        hikariConfig.setIdleTimeout(60_000);      // close a connection after 1 minute unused
+        hikariConfig.setKeepaliveTime(0);         // no background pings (they'd keep Neon awake)
 
         HikariDataSource hikariDataSource = new HikariDataSource(hikariConfig);
         Jdbi jdbi = Jdbi.create(hikariDataSource);
