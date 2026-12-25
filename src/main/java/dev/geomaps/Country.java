@@ -1,4 +1,4 @@
-package com.geo;
+package dev.geomaps;
 
 import java.time.Instant;
 

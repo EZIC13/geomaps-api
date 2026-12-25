@@ -1,4 +1,4 @@
-package com.geo;
+package dev.geomaps;
 
 import org.jdbi.v3.core.Jdbi;
 import org.jdbi.v3.core.mapper.reflect.ConstructorMapper;

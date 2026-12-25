@@ -1,4 +1,4 @@
-package com.geo;
+package dev.geomaps;
 
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.zaxxer.hikari.HikariConfig;

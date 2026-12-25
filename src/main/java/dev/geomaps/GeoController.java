@@ -1,4 +1,4 @@
-package com.geo;
+package dev.geomaps;
 
 import io.javalin.http.NotFoundResponse;
 import io.javalin.http.Context;
