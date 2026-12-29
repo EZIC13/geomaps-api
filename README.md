@@ -50,3 +50,6 @@ The API starts at `http://localhost:8080`
 
 ## Deployment
 The `geomaps-api` Docker image is stored in Amazon ECR and runs on AWS Lambda using the AWS Lambda Web Adapter, so it scales to zero when idle
+
+## Background
+geomaps is a ground-up rebuild of my college capstone, originally a Swift mobile app ([original frontend](https://github.com/EZIC13/capstone-geography), [original backend](https://github.com/EZIC13/capstone-api))
